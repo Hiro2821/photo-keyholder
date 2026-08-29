@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>フォトキーホルダー印刷メーカー</title>
+<link rel="stylesheet" href="styles.css">
+<style id="dynamicPageStyle">@page { size: 210mm 297mm; margin: 0; }</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+  <h1>フォトキーホルダー印刷メーカー</h1>
+  <p class="subtitle">写真を指定サイズで実寸トリミングして印刷</p>
+</header>
+
+<main class="container">
+
+  <section class="card no-print" id="section-paper">
+    <h2><span class="step-num">1</span>用紙サイズ</h2>
+    <div class="chip-group" id="paperPresetGroup">
+      <button type="button" class="chip is-active" data-preset="A4">A4</button>
+      <button type="button" class="chip" data-preset="A5">A5</button>
+      <button type="button" class="chip" data-preset="B5">B5</button>
+      <button type="button" class="chip" data-preset="L">L判</button>
+      <button type="button" class="chip" data-preset="2L">2L判</button>
+      <button type="button" class="chip" data-preset="custom">カスタム</button>
+    </div>
+    <div class="input-row" id="customPaperInputs" hidden>
+      <label>横(mm)<input type="number" id="paperWidthInput" min="10" max="1000" value="210" step="1"></label>
+      <label>縦(mm)<input type="number" id="paperHeightInput" min="10" max="1000" value="297" step="1"></label>
+    </div>
+    <p class="current-value" id="paperSizeDisplay">現在：A4（210 × 297 mm）</p>
+  </section>
+
+  <section class="card no-print" id="section-photosize">
+    <h2><span class="step-num">2</span>写真サイズ（キーホルダー実寸）</h2>
+    <div class="input-row">
+      <label>横(mm)<input type="number" id="photoWidthInput" min="1" max="500" value="30" step="0.5"></label>
+      <label>縦(mm)<input type="number" id="photoHeightInput" min="1" max="500" value="40" step="0.5"></label>
+    </div>
+    <p class="current-value" id="photoSizeDisplay">現在：30 × 40 mm</p>
+  </section>
+
+  <section class="card no-print" id="section-layout">
+    <h2><span class="step-num">3</span>配置設定</h2>
+    <div class="input-row">
+      <label>写真間隔(mm)<input type="number" id="gapInput" min="0" max="50" value="2" step="0.5"></label>
+      <label>用紙の余白(mm)<input type="number" id="marginInput" min="0" max="50" value="10" step="0.5"></label>
+    </div>
+  </section>
+
+  <section class="card no-print" id="section-photos">
+    <h2><span class="step-num">4</span>写真を追加・トリミング</h2>
+    <input type="file" id="photoInput" accept="image/*" multiple hidden>
+    <button type="button" class="btn btn-primary" id="addPhotoBtn">＋ 写真を選択</button>
+    <p class="hint">写真をドラッグで位置調整、スライダーで拡大縮小できます。</p>
+    <div id="photoList" class="photo-list"></div>
+  </section>
+
+  <section class="card" id="section-preview">
+    <h2 class="no-print"><span class="step-num">5</span>プレビュー・印刷</h2>
+    <p class="layout-info no-print" id="layoutInfo">写真を追加すると配置枚数が表示されます</p>
+
+    <div class="print-notice no-print">
+      <strong>印刷前に必ず確認してください</strong>
+      <ul>
+        <li>印刷ダイアログの倍率は必ず「100%」（実際のサイズ）にする</li>
+        <li>「用紙に合わせる」「ページに合わせる」は<strong>OFF</strong>にする</li>
+        <li>印刷後、下記の10mmスケール線が実際に10mmになっているか定規で確認する</li>
+      </ul>
+    </div>
+
+    <div class="paper-wrapper" id="paperWrapper"></div>
+
+    <button type="button" class="btn btn-primary btn-large no-print" id="printBtn">🖨 印刷する</button>
+  </section>
+
+</main>
+
+<footer class="app-footer no-print">
+  <p>写真データはすべてブラウザ内で処理され、サーバーには送信されません。</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
